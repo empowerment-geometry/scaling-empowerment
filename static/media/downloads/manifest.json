@@ -1,0 +1,94 @@
+{
+  "source": "static/media/rollouts/manifest.js",
+  "units": "nats",
+  "videos": [
+    {
+      "environment": "ant",
+      "phase": "before-pause",
+      "file": "static/media/downloads/ant-before-pause.mp4",
+      "fps": 24,
+      "frames": 51,
+      "startStep": 0,
+      "endStep": 100,
+      "width": 1000,
+      "height": 844
+    },
+    {
+      "environment": "ant",
+      "phase": "after-pause",
+      "file": "static/media/downloads/ant-after-pause.mp4",
+      "fps": 24,
+      "frames": 151,
+      "startStep": 100,
+      "endStep": 400,
+      "width": 1000,
+      "height": 844
+    },
+    {
+      "environment": "ant_soccer",
+      "phase": "before-pause",
+      "file": "static/media/downloads/ant_soccer-before-pause.mp4",
+      "fps": 24,
+      "frames": 51,
+      "startStep": 0,
+      "endStep": 100,
+      "width": 1000,
+      "height": 844
+    },
+    {
+      "environment": "ant_soccer",
+      "phase": "after-pause",
+      "file": "static/media/downloads/ant_soccer-after-pause.mp4",
+      "fps": 24,
+      "frames": 151,
+      "startStep": 100,
+      "endStep": 400,
+      "width": 1000,
+      "height": 844
+    },
+    {
+      "environment": "builderbench",
+      "phase": "before-pause",
+      "file": "static/media/downloads/builderbench-before-pause.mp4",
+      "fps": 24,
+      "frames": 51,
+      "startStep": 0,
+      "endStep": 100,
+      "width": 1000,
+      "height": 844
+    },
+    {
+      "environment": "builderbench",
+      "phase": "after-pause",
+      "file": "static/media/downloads/builderbench-after-pause.mp4",
+      "fps": 24,
+      "frames": 151,
+      "startStep": 100,
+      "endStep": 400,
+      "width": 1000,
+      "height": 844
+    },
+    {
+      "environment": "craftax",
+      "phase": "before-pause",
+      "file": "static/media/downloads/craftax-before-pause.mp4",
+      "fps": 20,
+      "frames": 101,
+      "startStep": 0,
+      "endStep": 100,
+      "width": 1000,
+      "height": 844
+    },
+    {
+      "environment": "craftax",
+      "phase": "after-pause",
+      "file": "static/media/downloads/craftax-after-pause.mp4",
+      "fps": 20,
+      "frames": 189,
+      "startStep": 100,
+      "endStep": 288,
+      "width": 1000,
+      "height": 844
+    }
+  ]
+}

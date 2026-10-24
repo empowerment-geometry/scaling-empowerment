@@ -267,6 +267,11 @@
       controls.append(this.playButton, track, this.readout);
       this.ui.append(controls);
       if (this.view !== 'method' && this.view !== 'mini') this.ui.append(this.chips);
+      if (this.view === 'explorer') {
+        this.downloads = element('div', 'rollout-downloads');
+        this.downloads.setAttribute('aria-label', 'Download videos with trajectory inset and empowerment trace');
+        this.ui.append(this.downloads);
+      }
 
 
       this.status = element('span', 'sr-only');
@@ -335,6 +340,16 @@
       this.failed = false;
       if (this.tabs) this.tabs.forEach((tab, index) => tab.setAttribute('aria-pressed', String(this.keys[index] === key)));
       this.buildChips();
+      if (this.downloads) {
+        this.downloads.replaceChildren(element('span', '', 'Download MP4 with inset:'));
+        for (const [phase, label] of [['before-pause', 'Before pause'], ['after-pause', 'After pause']]) {
+          const link = element('a', 'rollout-download', label);
+          link.href = `./static/media/downloads/${this.key}-${phase}.mp4`;
+          link.download = `${this.key}-${phase}.mp4`;
+          link.setAttribute('aria-label', `Download ${this.rollout.title}: ${label.toLowerCase()}`);
+          this.downloads.append(link);
+        }
+      }
       this.rebuildMarkers();
       this.bindVideo();
       this.update();
@@ -769,11 +784,14 @@
       const width = Math.max(280, Math.round(this.chartSvg.getBoundingClientRect().width) || 720);
       const height = width < 520 ? 210 : 250;
       this.chartSvg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-      const left = 44, right = width - 12, top = 14, bottom = height - 54;
+      const left = 68, right = width - 12, top = 14, bottom = height - 54;
       const x = step => left + step / maxStep * (right - left);
       const y = value => bottom - value / ymax * (bottom - top);
       const svg = this.chartSvg;
       svg.replaceChildren();
+      svg.append(svgNode('text', { x: 17, y: (top + bottom) / 2,
+        transform: `rotate(-90 17 ${(top + bottom) / 2})`,
+        'text-anchor': 'middle', class: 'plot-label' }, 'nats'));
       const definitions = svgNode('defs');
       const clip = svgNode('clipPath', { id: `${this.id}-chart-clip` });
       clip.append(svgNode('rect', { x: left, y: top - 4, width: right - left + 4, height: bottom - top + 4 }));

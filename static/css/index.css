@@ -286,3 +286,7 @@ main > section > figure > figcaption { width: 100%; }
 .rollout-grid-3 .rollout-controls { gap: 0.35rem; }
 
 @media (max-width: 767px) { .rollout-grid-3 { grid-template-columns: 1fr; } }
+
+/* Complete video exports include the synchronized inset and trace. */
+.rollout-downloads { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 1rem; padding: 0.75rem 1rem; border-top: 1px solid var(--line); font-size: 0.9rem; }
+.rollout-download { text-decoration: underline; text-underline-offset: 3px; }
