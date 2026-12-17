@@ -26,7 +26,8 @@ sup { font-size: 0.65em; }
   align-items: baseline;
   flex-wrap: wrap;
 }
-.authors { gap: 0.25em 1.2em; font-size: 1.2em; }
+.venue, .authors { font-size: 1.2em; }
+.authors { gap: 0.25em 1.2em; }
 .author { font-weight: bold; white-space: nowrap; }
 .author sup { font-weight: normal; margin-left: 0.15em; }
 .affiliations { gap: 0.2em 1.5em; margin-top: 0.4em; font-size: 1.1em; }
@@ -102,7 +103,8 @@ pre ::selection, pre::selection { background: #c2bfd0; }
   .theorem { margin: 1.25em 0; padding: 0.25em 0.9em; }
   .figure-pair, .information-pair { grid-template-columns: 1fr; gap: 1.5em; }
   figcaption { width: 100%; text-align: left; }
-  .authors { font-size: 1.08em; gap: 0.3em 1em; }
+  .venue, .authors { font-size: 1.08em; }
+  .authors { gap: 0.3em 1em; }
   .affiliations { font-size: 1em; }
 }
 
