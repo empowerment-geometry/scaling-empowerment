@@ -1,0 +1,115 @@
+#adaptation {
+  --accent: #20638f;
+  --frame: #d8e0da;
+  margin: 2em -1em 0;
+  padding: 1em;
+  scroll-margin-top: 1em;
+}
+#adaptation h3 { margin-top: 0; }
+#adaptation a { text-underline-offset: .15em; }
+#adaptation a:hover { text-decoration-thickness: 2px; }
+#adaptation figure { max-width: 46rem; margin: 1.35em auto 1.8em; }
+#adaptation video { display: block; width: 100%; height: auto; }
+#adaptation figcaption { width: 100%; text-wrap: pretty; margin-top: .55rem; }
+#adaptation .estimate { white-space: nowrap; font-variant-numeric: tabular-nums; }
+#adaptation button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Align three transparent buttons with the panels in the original MP4. */
+.adaptation-diagram {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 2100 / 1590;
+  background: #fcfcfc;
+  border: 1px solid var(--frame);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.diagram-controls { position: absolute; inset: 0; }
+.diagram-controls .phase {
+  --left: 3.14%;
+  position: absolute;
+  top: 0;
+  left: calc(var(--left) - 1.35%);
+  width: 31.27%;
+  height: 77%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: none;
+  touch-action: manipulation;
+}
+.diagram-controls .phase:nth-child(2) { --left: 35.71%; }
+.diagram-controls .phase:nth-child(3) { --left: 68.29%; }
+/* Keep the recorded phase labels and replace the three example items in
+   the first column with a single unknown goal. */
+.diagram-controls .unknown-item {
+  position: absolute;
+  inset: 10.7% 0 auto;
+  height: 18%;
+  display: grid;
+  place-items: center;
+  background: #fdfdfd;
+  color: #555;
+  font: 4.9cqw/1 Georgia, serif;
+  pointer-events: none;
+}
+.diagram-controls .unknown-item::before {
+  content: "";
+  position: absolute;
+  width: 21%;
+  height: 80%;
+  border-radius: .55cqw;
+  border: max(1px, .22cqw) solid #aaa;
+  background: rgb(0 0 0 / 3%);
+}
+/* Keep the later phases available as navigation while the earlier one plays. */
+.phase.upcoming::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('../media/adaptation/stone-pickaxe-timeline.png') center / 319.8% auto no-repeat;
+  background-position-y: top;
+  filter: grayscale(1);
+  opacity: .2;
+  clip-path: inset(31.8% 0 0);
+}
+.phase.upcoming:nth-child(3)::before { background-position-x: 97.4%; }
+.phase::after {
+  content: "";
+  position: absolute;
+  left: 4.3%; right: 4.3%; top: 31.87%;
+  aspect-ratio: 1;
+  border-radius: 1px;
+}
+.phase[aria-current="step"]::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+.phase:is(:focus-visible,:hover)::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.phase:is(:focus-visible,:hover)::before { opacity: .5; }
+#adaptation .rollout-slider { --skills: linear-gradient(#0072b2,#0072b2); }
+#adaptation .rollout-marker { left: calc(100% * 100 / 108); }
+#adaptation .rollout-marker::after { content: ""; position: absolute; inset: -6px -3px; }
+#adaptation .rollout-step { display: inline-block; }
+@media (max-width: 767px) {
+  #adaptation { margin-inline: -12px; padding-inline: 12px; }
+}
+.printed-axis { position: absolute; left: 4%; right: 6%; top: 82%; height: 14%; cursor: ew-resize; touch-action: pan-y; }
+
+.preparation-results {
+  margin: 1.2rem auto 1.4rem;
+  width: min(100%, 34rem);
+  text-align: right;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.preparation-results caption { font-weight: bold; margin-bottom: .4em; }
+.preparation-results th, .preparation-results td { padding: .3em .5em; }
+.preparation-results th:first-child { text-align: left; }
+.preparation-results tbody th { font-weight: normal; }
+.preparation-results thead, .preparation-results tbody { border-block: 1px solid currentColor; }
+.preparation-results td { white-space: nowrap; }
+@media (max-width: 520px) {
+  .preparation-results { font-size: .9rem; }
+  .preparation-results th, .preparation-results td { padding-inline: .2em; }
+}

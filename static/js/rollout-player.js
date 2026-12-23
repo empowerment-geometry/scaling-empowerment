@@ -46,6 +46,30 @@
     node.title = label;
   }
 
+  function makeControls(id, toggle, seek) {
+    const controls = element('div', 'rollout-controls');
+    const playButton = button('Play', toggle);
+    playButton.classList.add('rollout-primary');
+    playButton.setAttribute('aria-controls', id);
+    const track = element('div', 'rollout-timeline');
+    const label = element('label', 'sr-only', 'Scrub the recorded trajectory');
+    label.htmlFor = `${id}-time`;
+    const slider = element('input', 'rollout-slider');
+    slider.id = label.htmlFor;
+    slider.type = 'range';
+    slider.min = '0';
+    slider.step = 'any';
+    slider.value = '0';
+    slider.addEventListener('input', () => seek(Math.round(Number(slider.value))));
+    const markers = element('div', 'rollout-markers');
+    track.append(label, slider, markers);
+    const readout = element('output', 'rollout-step');
+    controls.append(playButton, track, readout);
+    return {controls, playButton, slider, markers, readout};
+  }
+
+  window.rolloutControls = {makeControls, setIcon};
+
   // A small soccer ball: black pentagon patches clipped to a white ball, ringed in the skill color.
   let ballId = 0;
   function soccerBall(cx, cy, color, r = 6.5) {
@@ -247,24 +271,9 @@
         this.ui.append(this.message);
       }
 
-      const controls = element('div', 'rollout-controls');
-      this.playButton = button('Play', () => this.playing ? this.pause('manual') : this.play(true));
-      this.playButton.classList.add('rollout-primary');
-      this.playButton.setAttribute('aria-controls', this.id);
-      const track = element('div', 'rollout-timeline');
-      const label = element('label', 'sr-only', 'Scrub the recorded trajectory');
-      label.htmlFor = `${this.id}-time`;
-      this.slider = element('input', 'rollout-slider');
-      this.slider.id = label.htmlFor;
-      this.slider.type = 'range';
-      this.slider.min = '0';
-      this.slider.step = 'any';
-      this.slider.value = '0';
-      this.slider.addEventListener('input', () => this.seek(Math.round(Number(this.slider.value))));
-      this.markers = element('div', 'rollout-markers');
-      track.append(label, this.slider, this.markers);
-      this.readout = element('output', 'rollout-step');
-      controls.append(this.playButton, track, this.readout);
+      const {controls, playButton, slider, markers, readout} = makeControls(
+        this.id, () => this.toggle(), step => this.seek(step));
+      Object.assign(this, {playButton, slider, markers, readout});
       this.ui.append(controls);
       if (this.view !== 'method' && this.view !== 'mini') this.ui.append(this.chips);
       if (this.view === 'explorer') {
